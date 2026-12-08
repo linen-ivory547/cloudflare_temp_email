@@ -53,8 +53,8 @@ PREFIX = "tmp"
 # ADMIN_CONTACT = "xx@xx.xxx"
 # Create new address with default domain first, if set true, will use first domain from DEFAULT_DOMAINS when no domain specified
 # CREATE_ADDRESS_DEFAULT_DOMAIN_FIRST = false
-DEFAULT_DOMAINS = ["xxx.xxx1" , "xxx.xxx2"] # domain name for no role users
-DOMAINS = ["xxx.xxx1" , "xxx.xxx2"] # all domain names
+DEFAULT_DOMAINS = ["linxiangmail.us.ci" , "lxcloud.linxiangmail.us.ci"] # domain name for no role users
+DOMAINS = ["linxiangmail.us.ci" , "lxcloud.linxiangmail.us.ci"] # all domain names
 # Allow /api/new_address and /admin/new_address to accept subdomains that end with an allowed base domain
 # e.g. if DOMAINS contains "abc.com", API can accept "team.abc.com" and "dev.team.abc.com"
 # ENABLE_CREATE_ADDRESS_SUBDOMAIN_MATCH = true
@@ -196,8 +196,8 @@ ENABLE_AUTO_REPLY = false
 
 [[d1_databases]]
 binding = "DB"
-database_name = "xxx"
-database_id = "xxx"
+database_name = "linxiangmail"
+database_id = "a20d3f66-b63a-4bf3-b14a-ee82bbcb7951"
 
 # Workers AI binding (required for AI email extraction)
 # [ai]
@@ -205,8 +205,8 @@ database_id = "xxx"
 
 # kv config for send email verification code
 # [[kv_namespaces]]
-# binding = "KV"
-# id = "xxxx"
+# binding = "linxiangmail"
+# id = "cc4b80ed0e3041da978fa89d4555796e"
 
 # ratelimit config for /api/new_address
 # [[unsafe.bindings]]
