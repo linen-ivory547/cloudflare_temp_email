@@ -53,8 +53,8 @@ PREFIX = "tmp"
 # ADMIN_CONTACT = "xx@xx.xxx"
 # Create new address with default domain first, if set true, will use first domain from DEFAULT_DOMAINS when no domain specified
 # CREATE_ADDRESS_DEFAULT_DOMAIN_FIRST = false
-DEFAULT_DOMAINS = ["linxiangmail.us.ci" , "lxcloud.linxiangmail.us.ci"] # domain name for no role users
-DOMAINS = ["linxiangmail.us.ci" , "lxcloud.linxiangmail.us.ci"] # all domain names
+DEFAULT_DOMAINS = ["linxiangmail.us.ci" , "lxcloud.linxiangmail.us.ci", "lxmail.linxiangmail01.us.ci" , "33.linxiangmail01.us.ci"] # domain name for no role users
+DOMAINS = ["linxiangmail.us.ci" , "lxcloud.linxiangmail.us.ci", "lxmail.linxiangmail01.us.ci" , "33.linxiangmail01.us.ci"] # all domain names
 # Allow /api/new_address and /admin/new_address to accept subdomains that end with an allowed base domain
 # e.g. if DOMAINS contains "abc.com", API can accept "team.abc.com" and "dev.team.abc.com"
 # ENABLE_CREATE_ADDRESS_SUBDOMAIN_MATCH = true
