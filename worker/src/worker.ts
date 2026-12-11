@@ -1,4 +1,4 @@
-import { Context, Hono } from 'hono'
+import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { Jwt } from 'hono/utils/jwt'
 import { addressJwtAuth } from './address_auth';
@@ -11,6 +11,7 @@ import { api as adminApi } from './admin_api';
 import { api as apiSendMail } from './mails_api/send_mail_api'
 import { api as telegramApi } from './telegram_api'
 import { api as redeemApi } from './redeem_api'
+import { api as inboxApi } from './open_api/inbox';
 
 import i18n from './i18n';
 import { ErrorCode } from './error_codes';
@@ -293,6 +294,7 @@ app.use('/admin/*', async (c, next) => {
 
 app.route('/', commonApi)
 app.route('/', openAuthApi)
+app.route('/', inboxApi)
 app.route('/', mailsApi)
 app.route('/', userApi)
 app.route('/', adminApi)
