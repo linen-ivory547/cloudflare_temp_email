@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS inbox_tokens (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+address_id INTEGER NOT NULL UNIQUE,
+token_hash TEXT NOT NULL UNIQUE,
+created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+revoked_at DATETIME,
+FOREIGN KEY (address_id) REFERENCES address(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_inbox_tokens_token_hash
+ON inbox_tokens(token_hash);
