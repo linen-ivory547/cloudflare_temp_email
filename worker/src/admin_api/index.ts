@@ -2,6 +2,7 @@ import { Context, Hono } from 'hono'
 
 import { getUserRoles } from '../utils'
 import address_api from './address_api'
+import * as inbox_token from './inbox_token';
 import address_sender_api from './address_sender_api'
 import sendbox_api from './sendbox_api'
 import statistics_api from './statistics_api'
@@ -26,6 +27,17 @@ export const api = new Hono<HonoCustomType>()
 api.get('/admin/address', address_api.listAddresses)
 api.post('/admin/new_address', address_api.createNewAddress)
 api.delete('/admin/delete_address/:id', address_api.deleteAddress)
+// 生成或重置独立收件箱链接
+api.post(
+    '/admin/address/:id/inbox-token',
+    inbox_token.createAddressInboxToken
+);
+
+// 撤销独立收件箱链接
+api.delete(
+    '/admin/address/:id/inbox-token',
+    inbox_token.revokeAddressInboxToken
+);
 api.delete('/admin/clear_inbox/:id', address_api.clearInbox)
 api.delete('/admin/clear_sent_items/:id', address_api.clearSentItems)
 api.get('/admin/show_password/:id', address_api.showPassword)
